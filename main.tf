@@ -36,7 +36,7 @@ module "node" {
   source  = "cloudposse/ec2-autoscale-group/aws"
   version = "0.41.1"
 
-  image_id                = module.this.enabled ? data.aws_ssm_parameter.linux_ami[0].value : ""
+  image_id                = module.this.enabled ? "resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64" : ""
   instance_type           = "t3.nano"
   health_check_type       = "EC2"
   user_data_base64        = base64encode(module.this.enabled ? data.cloudinit_config.this[0].rendered : "")
@@ -280,11 +280,6 @@ data "aws_iam_policy_document" "this" {
 data "aws_vpc" "lookup" {
   count = module.this.enabled ? 1 : 0
   id    = var.vpc_id
-}
-
-data "aws_ssm_parameter" "linux_ami" {
-  count = module.this.enabled ? 1 : 0
-  name  = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 
 data "http" "tp_cloud_version" {

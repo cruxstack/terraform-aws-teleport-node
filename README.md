@@ -9,8 +9,10 @@ App, or Database** services and implements AWS EC2 best practices.
 * **One-Command Deploy** – Launches an Auto Scaling Group behind the scenes;
   nodes bootstrap themselves via cloud-init and join Teleport Cloud
   automatically.
-* **Always-latest Build** – Each instance queries the Teleport download
-  endpoint and installs the newest stable Cloud release at boot.
+* **Always-latest Build** – Each instance launches from the newest Amazon
+  Linux 2023 AMI, resolved from SSM at launch, then queries the Teleport
+  download endpoint and installs the newest stable Cloud release at boot.
+  Instances are replaced weekly.
 * **Spot-friendly** – Supports mixed-instance/spot policies for cost savings.
 * **Integrated Observability** – System, cloud-init and Teleport logs are
   streamed to a dedicated CloudWatch Log Group; optional SSM session
