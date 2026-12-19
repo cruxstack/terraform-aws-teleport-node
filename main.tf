@@ -34,7 +34,7 @@ data "aws_partition" "current" {}
 
 module "node" {
   source  = "cloudposse/ec2-autoscale-group/aws"
-  version = "0.41.1"
+  version = "0.43.1"
 
   image_id                = module.this.enabled ? "resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64" : ""
   instance_type           = "t3.nano"
