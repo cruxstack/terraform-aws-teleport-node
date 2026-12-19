@@ -110,16 +110,19 @@ variable "vpc_security_group_ids" {
 
 # ================================================================== context ===
 
+# tflint-ignore: terraform_unused_declarations
 variable "aws_account_id" {
   type        = string
   description = "AWS account ID."
 }
 
+# tflint-ignore: terraform_unused_declarations
 variable "aws_kv_namespace" {
   type        = string
   description = "AWS key-value namespace."
 }
 
+# tflint-ignore: terraform_unused_declarations
 variable "aws_region_name" {
   type        = string
   description = "AWS region name."
