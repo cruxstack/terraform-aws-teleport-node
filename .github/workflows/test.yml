@@ -13,12 +13,5 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
-      - name: Terraform Setup
-        run:  terraform init
-      - name: Terraform Validate
-        run:  terraform validate
       - name: Lint Terraform
-        uses: reviewdog/action-tflint@master
-        with:
-          github_token: ${{ secrets.github_token }}
-          filter_mode: "nofilter"
+        uses: cruxstack/terraform-lint-module-action@3234e8891a07eb264f4f4ca9538113ccc8538ad8 # v1.0.1
