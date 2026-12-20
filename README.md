@@ -19,7 +19,7 @@ existing Teleport Cloud cluster as SSH, app or database service nodes.
 
 ```hcl
 module "teleport_node" {
-  source = "github.com/cruxstack/terraform-aws-teleport-node?ref=v0.x.x"
+  source = "github.com/cruxstack/terraform-aws-teleport-node?ref=v1.x.x"
 
   tp_domain = "example.teleport.sh"
   tp_join_config = {
@@ -31,11 +31,6 @@ module "teleport_node" {
 
   vpc_id         = "vpc-0123456789abcdef0"
   vpc_subnet_ids = ["subnet-0123456789abcdef0", "subnet-0123456789abcdef1"]
-
-  experimental_mode = false
-  aws_account_id    = "123456789012"
-  aws_region_name   = "us-east-1"
-  aws_kv_namespace  = "teleport-node"
 }
 ```
 
@@ -43,9 +38,6 @@ The cluster needs a join token named in `tp_join_config` that admits this AWS
 account, such as an `iam` token from
 [terraform-teleport-configuration](https://github.com/cruxstack/terraform-teleport-configuration).
 Instances get no public IP, so the subnets need outbound internet access.
-
-`aws_account_id`, `aws_region_name` and `aws_kv_namespace` are required but
-not used yet.
 
 ## Inputs
 
@@ -56,10 +48,6 @@ This module also accepts the [`cloudposse/label/null`](https://registry.terrafor
 | `tp_domain` | Domain of the Teleport cluster, such as `example.teleport.sh`. Nodes join through its proxy on port 443. | `string` | n/a | yes |
 | `tp_join_config` | Join token name and join method (`iam` by default). | `object` | n/a | yes |
 | `vpc_id` | ID of the VPC | `string` | n/a | yes |
-| `experimental_mode` | Toggle for experimental mode. | `bool` | n/a | yes |
-| `aws_account_id` | AWS account ID. | `string` | n/a | yes |
-| `aws_region_name` | AWS region name. | `string` | n/a | yes |
-| `aws_kv_namespace` | AWS key-value namespace. | `string` | n/a | yes |
 | `tp_config` | Teleport services to run, such as `ssh_service`, `app_service` and `db_service`, merged into the node config. | `object` | `{}` | no |
 | `tp_edition` | Teleport edition passed to the install script, such as `cloud`. | `string` | `"cloud"` | no |
 | `vpc_subnet_ids` | IDs of subnets. | `list(string)` | `[]` | no |
@@ -69,6 +57,7 @@ This module also accepts the [`cloudposse/label/null`](https://registry.terrafor
 | `instance_spot` | Configuration of spot instances | `object` | `{}` | no |
 | `instance_key_name` | Name of existing SSH key to be assigned to instances. | `string` | `""` | no |
 | `ssm_sessions` | SSM Session Manager configuration with optional bucket for session logs. | `object` | `{}` | no |
+| `experimental_mode` | Toggle for experimental mode. | `bool` | `false` | no |
 
 See the [registry](https://registry.terraform.io/modules/cruxstack/teleport-node/aws/latest?tab=inputs)
 for every input.
@@ -103,6 +92,14 @@ tp_config = {
 When `db_service.aws` has an entry, the instance role gets the RDS, Redshift
 and IAM permissions Teleport needs to discover databases and set up IAM
 authentication.
+
+## Upgrading
+
+### From v0 to v1
+
+- Remove `aws_account_id`, `aws_kv_namespace`, `aws_region_name` and
+  `logs_bucket_name`. They had no effect.
+- `experimental_mode` is now optional and defaults to `false`.
 
 ## License
 

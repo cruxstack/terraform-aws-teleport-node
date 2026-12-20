@@ -1,12 +1,14 @@
 # ================================================================== general ===
 
 variable "tp_edition" {
-  type    = string
-  default = "cloud"
+  type        = string
+  description = "Teleport edition passed to the install script, such as `cloud`."
+  default     = "cloud"
 }
 
 variable "tp_domain" {
-  type = string
+  type        = string
+  description = "Domain of the Teleport cluster, such as `example.teleport.sh`. Nodes join through its proxy on port 443."
 }
 
 variable "tp_join_config" {
@@ -14,6 +16,7 @@ variable "tp_join_config" {
     token_name = string
     method     = optional(string, "iam")
   })
+  description = "Join token name and join method (`iam` by default)."
 }
 
 variable "tp_config" {
@@ -34,7 +37,8 @@ variable "tp_config" {
       })), [])
     }), {})
   })
-  default = {}
+  description = "Teleport services to run, such as `ssh_service`, `app_service` and `db_service`, merged into the node config."
+  default     = {}
 }
 
 # =========================================================== infrastructure ===
@@ -73,12 +77,6 @@ variable "instance_spot" {
   default     = {}
 }
 
-variable "logs_bucket_name" {
-  type        = string
-  description = "S3 bucket for storing logs."
-  default     = ""
-}
-
 variable "ssm_sessions" {
   type = object({
     enabled          = optional(bool, false)
@@ -110,25 +108,8 @@ variable "vpc_security_group_ids" {
 
 # ================================================================== context ===
 
-# tflint-ignore: terraform_unused_declarations
-variable "aws_account_id" {
-  type        = string
-  description = "AWS account ID."
-}
-
-# tflint-ignore: terraform_unused_declarations
-variable "aws_kv_namespace" {
-  type        = string
-  description = "AWS key-value namespace."
-}
-
-# tflint-ignore: terraform_unused_declarations
-variable "aws_region_name" {
-  type        = string
-  description = "AWS region name."
-}
-
 variable "experimental_mode" {
   type        = bool
   description = "Toggle for experimental mode."
+  default     = false
 }

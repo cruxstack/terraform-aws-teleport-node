@@ -21,12 +21,6 @@ locals {
       }
     }
   }, var.tp_config)
-
-  # tflint-ignore: terraform_unused_declarations
-  ssm_sessions = {
-    enabled          = var.ssm_sessions.enabled
-    logs_bucket_name = try(coalesce(var.ssm_sessions.logs_bucket_name, var.logs_bucket_name), "")
-  }
 }
 
 data "aws_partition" "current" {}
