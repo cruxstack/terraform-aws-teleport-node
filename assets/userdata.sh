@@ -9,7 +9,9 @@ TELEPORT_CONFIG_ENCODED=${tp_config_encoded}
 
 # ------------------------------------------------------------------- script ---
 
-echo "AWS_DEFAULT_REGION=us-east-1" >>/etc/default/teleport
+IMDS_TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+AWS_REGION=$(curl -sS -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" "http://169.254.169.254/latest/meta-data/placement/region")
+echo "AWS_DEFAULT_REGION=$AWS_REGION" >>/etc/default/teleport
 
 TELEPORT_VERSION="$(curl "https://$TELEPORT_DOMAIN/v1/webapi/automaticupgrades/channel/stable/cloud/version" | sed 's/v//')"
 
